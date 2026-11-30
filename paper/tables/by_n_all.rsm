@@ -1,0 +1,30 @@
+:table: {
+  :label: tbl-n-all
+}
+
+  :thead:
+    :tr: matrix : $n \le 3$ : 4 : 5 : 6 : 7 : 8 : 9 : 10 : total ::
+  ::
+  :tbody:
+    :tr: graphs : 7 : 11 : 34 : 156 : 1,044 : 12,346 : 274,668 : 12,005,168 : 12,293,434 ::
+    :tr: Adjacency : 0 : 0 : 2 : 10 : 110 : 1,722 : 51,039 : 2,560,606 : 2,613,489 ::
+    :tr: Laplacian : 0 : 0 : 0 : 4 : 130 : 1,767 : 42,595 : 1,412,438 : 1,456,934 ::
+    :tr: Signless Lap. : 0 : 2 : 4 : 16 : 102 : 1,201 : 19,001 : 636,607 : 656,933 ::
+    :tr: Normalized Lap. : 2 : 4 : 12 : 32 : 108 : 413 : 1,824 : 26,869 : 29,264 ::
+    :tr: Distance : 0 : 0 : 0 : 0 : 22 : 658 : 25,058 : 1,389,986 : 1,415,724 ::
+    :tr: Distance Lap. : 0 : 0 : 0 : 0 : 43 : 745 : 20,455 : 787,851 : 809,094 ::
+    :tr: Dist. signless Lap. : 0 : 0 : 2 : 6 : 38 : 453 : 8,168 : 319,324 : 327,991 ::
+    :tr: Norm. distance Lap. : 0 : 0 : 0 : 0 : 0 : 2 : 8 : 7,556 : 7,566 ::
+    :tr: Eccentricity : 0 : 0 : 2 : 24 : 305 : 4,963 : 129,303 : 5,925,948 : 6,060,545 ::
+    :tr: Yoon 2 : 0 : 0 : 0 : 0 : 2 : 2 : 4 : 164 : 172 ::
+    :tr: Yoon 3 : 0 : 0 : 0 : 0 : 0 : 0 : 0 : 20 : 20 ::
+    :tr: Non-backtracking : 0 : 4 : 15 : 75 : 449 : 4,297 : 68,749 : 2,000,415 : 2,074,004 ::
+    :tr: NB Laplacian : 0 : 4 : 8 : 26 : 100 : 574 : 4,622 : 57,356 : 62,690 ::
+    :tr: $k$-blocking : 0 : 2 : 10 : 48 : 255 : 1,754 : 16,750 : 245,436 : 264,255 ::
+    :tr: Non-3-cycling : 0 : 0 : 0 : 21 : 273 : 3,431 : 59,913 : 1,747,283 : 1,810,921 ::
+    :tr: Non-4-cycling : 0 : 0 : 0 : 8 : 156 : 2,288 : 41,498 : 1,114,181 : 1,158,131 ::
+  ::
+
+  :caption: Number of graphs on $n$ vertices that share their spectrum with another graph on $n$ vertices, for each matrix. The first row is the number of graphs on $n$ vertices.
+
+::

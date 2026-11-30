@@ -1,4 +1,4 @@
-# Cover letter — submission to Scientific Data
+# Cover letter: submission to Scientific Data
 
 Dear Editors,
 
@@ -25,7 +25,7 @@ We believe the dataset is a strong fit for Scientific Data for three reasons:
    16 matrices, from integer/rational characteristic polynomials rather than
    floating-point eigenvalues. The dataset's adjacency cospectral-mate counts
    match OEIS A006608 exactly through n = 10, and the Laplacian/signless counts
-   reproduce the Haemers–Spence tabulations, providing independent validation.
+   reproduce the Haemers-Spence tabulations, providing independent validation.
 
 3. **Reproducibility.** The dataset is archived under a persistent identifier on
    Zenodo (DOI 10.5281/zenodo.20794132) under a CC0 public-domain dedication, all
@@ -35,13 +35,13 @@ We believe the dataset is a strong fit for Scientific Data for three reasons:
 The manuscript has not been published elsewhere and is not under consideration by
 another journal. The author declares no competing interests.
 
-[[If applying for an APC waiver: We respectfully request consideration for an
-article-processing-charge waiver on the basis of financial need; this work was
-carried out without grant funding.]]
+We respectfully request consideration for an article-processing-charge waiver on
+the basis of financial need: this work was carried out without grant funding from
+any public, commercial, or not-for-profit agency.
 
 Thank you for your consideration.
 
 Sincerely,
 Leo Torres
-Nora — Center for Science Communication
+Nora - Center for Science Communication
 leo@leotrs.com · ORCID 0000-0002-2675-2775

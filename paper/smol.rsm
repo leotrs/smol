@@ -8,7 +8,7 @@
 } ::
 
 :abstract: {
-  :keywords: {spectral graph theory, cospectral graphs, graph database, characteristic polynomial, non-backtracking matrix, graph enumeration, eigenvalues}
+  :keywords: spectral graph theory, cospectral graphs, graph database, characteristic polynomial, non-backtracking matrix, graph enumeration, eigenvalues
 }
 
   Cospectral graphs, non-isomorphic graphs that share the spectrum of an
@@ -212,9 +212,10 @@ Members are the graphs sharing that ($n$, hash). Per-matrix totals are in
 
 :ref:fig-connected:: shows, for each of the 16 matrices, the smallest cospectral
 family among connected graphs; :ref:fig-mindeg2:: shows the same restricted to
-graphs of minimum degree at least two. The non-backtracking Laplacian is the only
-matrix with no such family up to $n = 10$, since every minimum-degree-$\ge 2$ graph
-in the census is determined by its non-backtracking Laplacian spectrum.
+graphs of minimum degree at least two. The non-backtracking Laplacian has no such
+family up to $n = 9$, so every minimum-degree-$\ge 2$ graph on at most 9 vertices is
+determined by its non-backtracking Laplacian spectrum. Its smallest such families are
+the 78 pairs at $n = 10$ reported in :cite:jost2023::.
 
 :table: {
   :label: tbl-census
@@ -294,8 +295,9 @@ in the census is determined by its non-backtracking Laplacian spectrum.
 
   :caption: The smallest cospectral family per matrix among graphs of minimum
   degree at least two. The non-backtracking Laplacian has no such family up to
-  $n = 10$, so every minimum-degree-$\ge 2$ graph in the census is determined by
-  its non-backtracking Laplacian spectrum.
+  $n = 9$, so every minimum-degree-$\ge 2$ graph on at most 9 vertices is determined
+  by its non-backtracking Laplacian spectrum. Its smallest such families are the 78
+  pairs at $n = 10$ reported in :cite:jost2023::.
 
 ::
 

@@ -16,7 +16,7 @@ from matplotlib.gridspec import GridSpec, GridSpecFromSubplotSpec
 # Smallest cospectral family per matrix among CONNECTED graphs.
 FAM_CONNECTED = [
     ("Adjacency", ["ECRw", "EEiW"]),
-    ("Kirchhoff Laplacian", ["EEzO", "EQjo"]),
+    ("Laplacian", ["EEzO", "EQjo"]),
     ("Signless Laplacian", ["DF{", "DT{"]),
     ("Normalized Laplacian", ["C]", "CF"]),
     ("Non-backtracking", ["CF", "CU"]),
@@ -34,14 +34,13 @@ FAM_CONNECTED = [
 ]
 
 # Smallest cospectral family per matrix among MINIMUM-DEGREE->=2 graphs.
-# None marks a matrix with no such family up to n = 10.
 FAM_MINDEG2 = [
     ("Adjacency", ["FEhzo", "FEjfo"]),
-    ("Kirchhoff Laplacian", ["FCvbw", "FCvfo"]),
+    ("Laplacian", ["FCvbw", "FCvfo"]),
     ("Signless Laplacian", ["E]zg", "EFzw"]),
     ("Normalized Laplacian", ["E?~o", "EFz_"]),
     ("Non-backtracking", ["GCdevg", "GCXmew"]),
-    ("Non-backtracking Laplacian", None),
+    ("Non-backtracking Laplacian", ["I?otQlkcw", "I?otQm[Ww"]),
     ("Distance", ["FCx}w", "FEivw"]),
     ("Distance Laplacian", ["FCr~o", "FEhvw"]),
     ("Distance Signless", ["E]zg", "EFzw"]),
@@ -51,7 +50,7 @@ FAM_MINDEG2 = [
     ("Yoon 2-Laplacian", ["ICrbvh{n_", "ICxvFh]n_"]),
     ("Yoon 3-Laplacian", ["ICpdbj[N_", "ICXedrMn?"]),
     ("Non-3-cycling", ["FCdbG", "FCXe_"]),
-    ("Non-4-cycling", ["G?r@ds", "GCQRFo"]),
+    ("Non-4-cycling", ["ECxw", "ECzo"]),
 ]
 
 CORAL = "#E85A4F"
@@ -75,15 +74,18 @@ def draw_panel(fig, cell, name, members):
         pos = nx.kamada_kawai_layout(G) if G.number_of_edges() else nx.circular_layout(G)
         nx.draw(G, pos, ax=ax, node_size=22, width=0.7, node_color=CORAL, edge_color="#333")
         ax.set_axis_off()
+        # The graph6 code under each drawing identifies the graph exactly.
+        ax.text(0.5, -0.08, g6, transform=ax.transAxes, ha="center", va="top",
+                fontsize=7.5, family="monospace", color="#222")
 
 
 def render(families, title, outstem):
     fig = plt.figure(figsize=(13, 13))
-    outer = GridSpec(4, 4, figure=fig, hspace=0.32, wspace=0.12)
+    outer = GridSpec(4, 4, figure=fig, hspace=0.40, wspace=0.12)
     for i, (name, members) in enumerate(families):
         draw_panel(fig, outer[divmod(i, 4)], name, members)
-    fig.suptitle(title, fontsize=13, y=0.995)
     fig.savefig(f"{outstem}.png", dpi=300, bbox_inches="tight")
+    fig.savefig(f"{outstem}.pdf", bbox_inches="tight")  # EJC prefers PDF images
     plt.close(fig)
 
 

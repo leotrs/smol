@@ -1,0 +1,30 @@
+:table: {
+  :label: tbl-n-connected
+}
+
+  :thead:
+    :tr: matrix : $n \le 4$ : 5 : 6 : 7 : 8 : 9 : 10 : total ::
+  ::
+  :tbody:
+    :tr: graphs : 10 : 21 : 112 : 853 : 11,117 : 261,080 : 11,716,571 : 11,989,764 ::
+    :tr: Adjacency : 0 : 0 : 2 : 63 : 1,353 : 46,930 : 2,462,141 : 2,510,489 ::
+    :tr: Laplacian : 0 : 0 : 4 : 115 : 1,611 : 40,560 : 1,367,215 : 1,409,505 ::
+    :tr: Signless Lap. : 0 : 2 : 10 : 80 : 1,047 : 17,627 : 615,919 : 634,685 ::
+    :tr: Normalized Lap. : 2 : 2 : 7 : 26 : 114 : 739 : 21,438 : 22,328 ::
+    :tr: Distance : 0 : 0 : 0 : 22 : 658 : 25,058 : 1,389,986 : 1,415,724 ::
+    :tr: Distance Lap. : 0 : 0 : 0 : 43 : 745 : 20,455 : 787,851 : 809,094 ::
+    :tr: Dist. signless Lap. : 0 : 2 : 6 : 38 : 453 : 8,168 : 319,324 : 327,991 ::
+    :tr: Norm. distance Lap. : 0 : 0 : 0 : 0 : 2 : 8 : 7,556 : 7,566 ::
+    :tr: Eccentricity : 0 : 2 : 24 : 305 : 4,963 : 129,303 : 5,925,948 : 6,060,545 ::
+    :tr: Yoon 2 : 0 : 0 : 0 : 0 : 0 : 0 : 156 : 156 ::
+    :tr: Yoon 3 : 0 : 0 : 0 : 0 : 0 : 0 : 20 : 20 ::
+    :tr: Non-backtracking : 2 : 8 : 49 : 341 : 3,674 : 63,304 : 1,918,485 : 1,985,863 ::
+    :tr: NB Laplacian : 2 : 3 : 12 : 51 : 356 : 3,304 : 45,357 : 49,085 ::
+    :tr: $k$-blocking : 0 : 3 : 21 : 110 : 779 : 7,255 : 92,934 : 101,102 ::
+    :tr: Non-3-cycling : 0 : 0 : 14 : 191 : 2,817 : 53,567 : 1,648,391 : 1,704,980 ::
+    :tr: Non-4-cycling : 0 : 0 : 8 : 123 : 1,876 : 36,329 : 1,025,856 : 1,064,192 ::
+  ::
+
+  :caption: As in :ref:tbl-n-all::, restricted to connected graphs: the count is the number of connected graphs that share their spectrum with another connected graph.
+
+::
