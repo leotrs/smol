@@ -1,0 +1,30 @@
+:table: {
+  :label: tbl-n-mindeg2
+}
+
+  :thead:
+    :tr: matrix : $n \le 6$ : 7 : 8 : 9 : 10 : total ::
+  ::
+  :tbody:
+    :tr: graphs : 77 : 510 : 7,459 : 197,867 : 9,808,968 : 10,014,881 ::
+    :tr: Adjacency : 0 : 26 : 744 : 32,713 : 1,976,884 : 2,010,367 ::
+    :tr: Laplacian : 0 : 64 : 1,156 : 31,353 : 1,184,460 : 1,217,033 ::
+    :tr: Signless Lap. : 4 : 37 : 725 : 13,878 : 535,080 : 549,724 ::
+    :tr: Normalized Lap. : 2 : 4 : 11 : 243 : 16,114 : 16,374 ::
+    :tr: Distance : 0 : 22 : 583 : 22,382 : 1,270,304 : 1,293,291 ::
+    :tr: Distance Lap. : 0 : 41 : 628 : 18,502 : 716,190 : 735,361 ::
+    :tr: Dist. signless Lap. : 4 : 28 : 377 : 7,244 : 296,350 : 304,003 ::
+    :tr: Norm. distance Lap. : 0 : 0 : 2 : 8 : 7,556 : 7,566 ::
+    :tr: Eccentricity : 0 : 64 : 1,894 : 71,229 : 4,096,972 : 4,170,159 ::
+    :tr: Yoon 2 : 0 : 0 : 0 : 0 : 156 : 156 ::
+    :tr: Yoon 3 : 0 : 0 : 0 : 0 : 20 : 20 ::
+    :tr: Non-backtracking : 0 : 0 : 2 : 6 : 10,130 : 10,138 ::
+    :tr: NB Laplacian : 0 : 0 : 0 : 0 : 156 : 156 ::
+    :tr: $k$-blocking : 0 : 0 : 0 : 2 : 208 : 210 ::
+    :tr: Non-3-cycling : 0 : 10 : 195 : 3,969 : 98,956 : 103,130 ::
+    :tr: Non-4-cycling : 2 : 2 : 100 : 2,065 : 47,582 : 49,751 ::
+  ::
+
+  :caption: As in :ref:tbl-n-all::, restricted to graphs of minimum degree at least two: the count is the number of such graphs that share their spectrum with another such graph.
+
+::

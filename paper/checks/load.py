@@ -4,6 +4,6 @@ import duckdb
 
 src, out = sys.argv[1], sys.argv[2]
 con = duckdb.connect(out)
-con.execute("SET threads TO 4")
+con.execute("SET threads TO 2")
 con.execute(f"CREATE OR REPLACE TABLE graphs AS SELECT * FROM read_csv('{src}', header=true, all_varchar=false, sample_size=-1)")
 print(con.execute("SELECT n, count(*) FROM graphs GROUP BY n ORDER BY n").fetchall())

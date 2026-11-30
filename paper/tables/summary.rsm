@@ -1,0 +1,29 @@
+:table: {
+  :label: tbl-summary
+}
+
+  :thead:
+    :tr: matrix : families : graphs in a family : largest family ::
+  ::
+  :tbody:
+    :tr: Adjacency : 1,188,183 : 2,613,489 : 21 ::
+    :tr: Laplacian : 677,396 : 1,456,934 : 23 ::
+    :tr: Signless Laplacian : 316,061 : 656,933 : 9 ::
+    :tr: Normalized Laplacian : 13,791 : 29,264 : 43 ::
+    :tr: Distance : 661,241 : 1,415,724 : 21 ::
+    :tr: Distance Laplacian : 383,794 : 809,094 : 16 ::
+    :tr: Distance signless Laplacian : 159,568 : 327,991 : 9 ::
+    :tr: Normalized distance Laplacian : 3,781 : 7,566 : 3 ::
+    :tr: Eccentricity : 1,582,305 : 6,060,545 : 8,300 ::
+    :tr: Yoon 2-Laplacian : 86 : 172 : 2 ::
+    :tr: Yoon 3-Laplacian : 10 : 20 : 2 ::
+    :tr: Non-backtracking : 229,247 : 2,074,004 : 398 ::
+    :tr: Non-backtracking Laplacian : 26,833 : 62,690 : 106 ::
+    :tr: $k$-blocking family : 99,694 : 264,255 : 580 ::
+    :tr: Non-3-cycling : 583,813 : 1,810,921 : 242 ::
+    :tr: Non-4-cycling : 445,405 : 1,158,131 : 141 ::
+  ::
+
+  :caption: Cospectral families per matrix, over all orders $n \le 10$.
+
+::
