@@ -78,6 +78,13 @@ const MATRIX_LABELS = {'adj':'adj','kirchhoff':'kir','signless':'sgl','lap':'lap
 // Per-graph eigenvalue arrays, fetched lazily (not stored server-side) and used
 // to hydrate the spectrum plots once available.
 const EIGS = {};
+
+// Redraw an axis after its scale changes (pan or zoom), keeping the theme colours.
+function redrawAxis(axisG, axis, axisColor, borderColor) {
+    axisG.call(axis);
+    axisG.selectAll('text').attr('fill', axisColor).attr('stroke', 'none');
+    axisG.selectAll('line, path').attr('stroke', borderColor);
+}
 async function loadCompareSpectra() {
     const realC = document.getElementById('compare-spectrum-real-plot');
     const cplxC = document.getElementById('compare-spectrum-complex-plot');
@@ -397,6 +404,9 @@ function renderCompareSpectrumRealPlot() {
     function updatePlotTransform() {
         content.attr('transform', `translate(${transform.x},0) scale(${transform.k},1)`);
         content.selectAll('.eigenvalue-dot').attr('r', baseRadius / transform.k);
+        const shownX = xScale.copy().domain([xScale.invert(-transform.x / transform.k),
+                                              xScale.invert((plotWidth - transform.x) / transform.k)]);
+        redrawAxis(xAxis, d3.axisBottom(shownX).ticks(6), axisColor, borderColor);
         content.selectAll('.eigenvalue-symbol').attr('d', d => d3.symbol().type(d.symbolType).size(50 / (transform.k * transform.k)));
     }
 
@@ -811,6 +821,12 @@ function renderCompareSpectrumComplexPlot() {
         content.attr('transform', `translate(${transform.x},${transform.y}) scale(${transform.k})`);
         // Keep eigenvalue dots at constant visual size by scaling radius inversely
         content.selectAll('.eigenvalue-dot').attr('r', baseRadius / transform.k);
+        const shownX = xScale.copy().domain([xScale.invert(-transform.x / transform.k),
+                                              xScale.invert((plotWidth - transform.x) / transform.k)]);
+        const shownY = yScale.copy().domain([yScale.invert((plotHeight - transform.y) / transform.k),
+                                              yScale.invert(-transform.y / transform.k)]);
+        redrawAxis(xAxis, d3.axisBottom(shownX).ticks(6), axisColor, borderColor);
+        redrawAxis(yAxis, d3.axisLeft(shownY).ticks(6), axisColor, borderColor);
         // Keep symbol sizes constant
         content.selectAll('.eigenvalue-symbol').attr('d', d3.symbol().type(d => d.symbolType).size(50 / (transform.k * transform.k)));
     }
@@ -916,7 +932,7 @@ function renderCompareSpectrumComplexPlot() {
     const colors = {
         nb: style.getPropertyValue('--spectrum-nb').trim(),
         nbl: style.getPropertyValue('--spectrum-nbl').trim(),
-        non3cyc: style.getPropertyValue('--spectrum-non3cyc').trim() || '#9333EA',
+        non3cyc: style.getPropertyValue('--spectrum-non3cyc').trim() || '#059669',
         non4cyc: style.getPropertyValue('--spectrum-non4cyc').trim() || '#C2410C'
     };
 
@@ -1095,10 +1111,8 @@ function renderCompareSpectrumComplexPlot() {
         .attr('class', 'spectrum-legend')
         .attr('transform', `translate(${plotWidth - 10}, 10)`);
 
-    const legendItems = [
-        { label: 'nb', color: colors.nb },
-        { label: 'nbl', color: colors.nbl }
-    ];
+    const legendLabels = {nb: 'nb', nbl: 'nbl', non3cyc: 'n3c', non4cyc: 'n4c'};
+    const legendItems = complexMatrices.map(m => ({ label: legendLabels[m], color: colors[m] }));
 
     legendItems.forEach((item, i) => {
         const legendRow = matrixLegend.append('g')
@@ -1114,9 +1128,10 @@ function renderCompareSpectrumComplexPlot() {
 
     // Add graph marker legend below matrix legend with clickable items
     const complexVisibilityState = plotData.map(() => true); // Track visibility of each graph
+    // Below the matrix legend, whose length depends on how many series are drawn
     const graphLegend = g.append('g')
         .attr('class', 'spectrum-legend-compare')
-        .attr('transform', `translate(${plotWidth - 10}, 60)`);
+        .attr('transform', `translate(${plotWidth - 10}, ${10 + legendItems.length * 18 + 24})`);
 
     plotData.forEach((gs, graphIdx) => {
         const markerInfo = markerShapes[graphIdx % markerShapes.length];

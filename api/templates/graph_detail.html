@@ -60,6 +60,14 @@
 </div>
 
 <script>
+// Redraw an axis after its scale changes (pan or zoom), keeping the theme colours.
+function redrawAxis(axisG, axis, axisColor, borderColor) {
+    axisG.call(axis);
+    axisG.selectAll('text').attr('fill', axisColor).attr('stroke', 'none');
+    axisG.selectAll('line, path').attr('stroke', borderColor);
+}
+</script>
+<script>
 // Spectrum data. Eigenvalue arrays are no longer stored server-side; they are
 // fetched lazily from /api/graph/{g6}/eigenvalues and used to hydrate the plots
 // (a single non-cycling matrix can be ~5000x5000 at n=10, several seconds to
@@ -122,6 +130,7 @@ function renderGraphDetailRealPlot() {
         .on('zoom', (event) => {
             transform = event.transform;
             content.attr('transform', transform);
+            redrawAxis(xAxis, d3.axisBottom(transform.rescaleX(xScale)).ticks(6), axisColor, borderColor);
         });
 
     svg.call(zoom);
@@ -309,6 +318,8 @@ function renderGraphDetailComplexPlot() {
         .on('zoom', (event) => {
             transform = event.transform;
             content.attr('transform', transform);
+            redrawAxis(xAxis, d3.axisBottom(transform.rescaleX(xScale)).ticks(6), axisColor, borderColor);
+            redrawAxis(yAxis, d3.axisLeft(transform.rescaleY(yScale)).ticks(6), axisColor, borderColor);
         });
 
     svg.call(zoom);
@@ -397,7 +408,7 @@ function renderGraphDetailComplexPlot() {
     const colors = {
         nb: style.getPropertyValue('--spectrum-nb').trim(),
         nbl: style.getPropertyValue('--spectrum-nbl').trim(),
-        non3cyc: style.getPropertyValue('--spectrum-non3cyc').trim() || '#9333EA',
+        non3cyc: style.getPropertyValue('--spectrum-non3cyc').trim() || '#059669',
         non4cyc: style.getPropertyValue('--spectrum-non4cyc').trim() || '#C2410C'
     };
 
@@ -446,10 +457,7 @@ function renderGraphDetailComplexPlot() {
         .attr('class', 'spectrum-legend')
         .attr('transform', `translate(${plotWidth - 10}, 10)`);
 
-    const legendItems = [
-        { label: 'nb', color: colors.nb },
-        { label: 'nbl', color: colors.nbl }
-    ];
+    const legendItems = complexMatrices.map(m => ({ label: labels[m], color: colors[m] }));
 
     legendItems.forEach((item, i) => {
         const legendRow = legend.append('g')
