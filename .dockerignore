@@ -46,3 +46,6 @@ sql/
 # Misc
 .DS_Store
 *.log
+
+# Paper sources and check outputs (several GB); the image only needs api/ and db/
+paper/
