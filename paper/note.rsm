@@ -304,7 +304,8 @@ cospectral family for each matrix.
 ::
 
 :figure: {
-  :path: fig3_fraction_by_n.png
+  :path: figs/fig3_fraction_by_n.html
+  :static: fig3_fraction_by_n.png
   :label: fig-fraction
   :scale: 0.95
 }
@@ -334,7 +335,8 @@ all of them are among the 78. None of the 78 pairs is cospectral for the non-3-c
 the non-4-cycling matrix.
 
 :figure: {
-  :path: fig1_cospectral_connected.png
+  :path: figs/fig1_cospectral_connected.html
+  :static: fig1_cospectral_connected.png
   :label: fig-connected
   :scale: 0.95
 }
@@ -346,7 +348,8 @@ the non-4-cycling matrix.
 ::
 
 :figure: {
-  :path: fig2_cospectral_mindeg2.png
+  :path: figs/fig2_cospectral_mindeg2.html
+  :static: fig2_cospectral_mindeg2.png
   :label: fig-mindeg2
   :scale: 0.95
 }
@@ -578,7 +581,8 @@ exact count for each $n$ and $m$ can be computed from the hashes in the dataset
 graph.
 
 :figure: {
-  :path: fig4_nm_all.png
+  :path: figs/fig4_nm_all.html
+  :static: fig4_nm_all.png
   :label: fig-nm-all
   :scale: 0.95
 }
@@ -590,7 +594,8 @@ graph.
 ::
 
 :figure: {
-  :path: fig5_nm_connected.png
+  :path: figs/fig5_nm_connected.html
+  :static: fig5_nm_connected.png
   :label: fig-nm-connected
   :scale: 0.95
 }
@@ -602,7 +607,8 @@ graph.
 ::
 
 :figure: {
-  :path: fig6_nm_mindeg2.png
+  :path: figs/fig6_nm_mindeg2.html
+  :static: fig6_nm_mindeg2.png
   :label: fig-nm-mindeg2
   :scale: 0.95
 }

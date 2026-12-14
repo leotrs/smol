@@ -1,0 +1,201 @@
+<div class="smw smw-frac" id="smw-fig3">
+  <div class="smw-controls keys"></div>
+  <div class="smw-panels"></div>
+</div>
+<style>.smw {
+  --smw-a: light-dark(#257de0, #4c9cf0);
+  --smw-b: light-dark(#e2621f, #f08a52);
+  --smw-c: light-dark(#00936f, #2fc79f);
+  --smw-ink: var(--text-body, #222);
+  --smw-faint: light-dark(#c9ccd1, #4a4f57);
+  --smw-zero: light-dark(#ececec, #2c2f34);
+  --smw-card: light-dark(#ffffff, #1d2024);
+  --smw-edge: light-dark(#e3e5e8, #383c42);
+  position: relative;
+  font-family: inherit;
+  font-size: 0.85rem;
+  color: var(--smw-ink);
+}
+.smw .smw-controls { display: flex; flex-wrap: wrap; gap: 0.6rem 1rem; align-items: center; margin-bottom: 0.6rem; }
+.smw .smw-controls label { display: inline-flex; align-items: center; gap: 0.4rem; }
+.smw select, .smw button {
+  font: inherit; color: var(--smw-ink); background: var(--smw-card);
+  border: 1px solid var(--smw-edge); border-radius: 6px; padding: 0.15rem 0.5rem;
+}
+.smw button[aria-pressed="true"] { border-color: var(--smw-a); color: var(--smw-a); }
+.smw svg { display: block; overflow: visible; }
+.smw svg text { fill: var(--smw-ink); font-family: inherit; }
+.smw .smw-axis line, .smw .smw-axis path { stroke: var(--smw-faint); }
+.smw .smw-grid line { stroke: var(--smw-faint); stroke-opacity: 0.45; }
+.smw .smw-tip {
+  position: absolute; pointer-events: none; display: none; z-index: 5;
+  background: var(--smw-card); border: 1px solid var(--smw-edge); border-radius: 6px;
+  padding: 0.3rem 0.5rem; font-size: 0.8rem; line-height: 1.35; white-space: nowrap;
+  box-shadow: 0 2px 8px light-dark(rgba(0,0,0,0.12), rgba(0,0,0,0.5));
+}
+.smw code, .smw .smw-g6 { font-family: var(--font-mono, monospace); font-size: 0.8rem; }
+.smw .smw-key { display: inline-flex; align-items: center; gap: 0.35rem; margin-right: 0.9rem; }
+/* Always four columns: the sixteen matrices form a 4 x 4 grid. */
+.smw .smw-panels { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.4rem 0.6rem; }
+.smw .smw-panel-title { font-size: 0.78rem; margin: 0 0 0.1rem 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+</style>
+<script type="application/json" id="smw-fig3-data">{"ns":[1,2,3,4,5,6,7,8,9,10],"totals":{"all":[1,2,4,11,34,156,1044,12346,274668,12005168],"mindeg2":[0,0,1,3,11,62,510,7459,197867,9808968]},"matrices":[{"key":"adj","name":"Adjacency","all":[0,0,0,0,2,10,110,1722,51039,2560606],"mindeg2":[0,0,0,0,0,0,26,744,32713,1976884]},{"key":"kirchhoff","name":"Laplacian","all":[0,0,0,0,0,4,130,1767,42595,1412438],"mindeg2":[0,0,0,0,0,0,64,1156,31353,1184460]},{"key":"signless","name":"Signless Laplacian","all":[0,0,0,2,4,16,102,1201,19001,636607],"mindeg2":[0,0,0,0,0,4,37,725,13878,535080]},{"key":"lap","name":"Normalized Laplacian","all":[0,0,2,4,12,32,108,413,1824,26869],"mindeg2":[0,0,0,0,0,2,4,11,243,16114]},{"key":"dist","name":"Distance","all":[0,0,0,0,0,0,22,658,25058,1389986],"mindeg2":[0,0,0,0,0,0,22,583,22382,1270304]},{"key":"distlap","name":"Distance Laplacian","all":[0,0,0,0,0,0,43,745,20455,787851],"mindeg2":[0,0,0,0,0,0,41,628,18502,716190]},{"key":"distsign","name":"Distance signless Lap.","all":[0,0,0,0,2,6,38,453,8168,319324],"mindeg2":[0,0,0,0,0,4,28,377,7244,296350]},{"key":"distnorm","name":"Normalized distance Lap.","all":[0,0,0,0,0,0,0,2,8,7556],"mindeg2":[0,0,0,0,0,0,0,2,8,7556]},{"key":"ecc","name":"Eccentricity","all":[0,0,0,0,2,24,305,4963,129303,5925948],"mindeg2":[0,0,0,0,0,0,64,1894,71229,4096972]},{"key":"yoon2","name":"Yoon 2-Laplacian","all":[0,0,0,0,0,0,2,2,4,164],"mindeg2":[0,0,0,0,0,0,0,0,0,156]},{"key":"yoon3","name":"Yoon 3-Laplacian","all":[0,0,0,0,0,0,0,0,0,20],"mindeg2":[0,0,0,0,0,0,0,0,0,20]},{"key":"nb","name":"Non-backtracking","all":[0,0,0,4,15,75,449,4297,68749,2000415],"mindeg2":[0,0,0,0,0,0,0,2,6,10130]},{"key":"nbl","name":"NB Laplacian","all":[0,0,0,4,8,26,100,574,4622,57356],"mindeg2":[0,0,0,0,0,0,0,0,0,156]},{"key":"kblock_family","name":"k-blocking family","all":[0,0,0,2,10,48,255,1754,16750,245436],"mindeg2":[0,0,0,0,0,0,0,0,2,208]},{"key":"non3cyc","name":"Non-3-cycling","all":[0,0,0,0,0,21,273,3431,59913,1747283],"mindeg2":[0,0,0,0,0,0,10,195,3969,98956]},{"key":"non4cyc","name":"Non-4-cycling","all":[0,0,0,0,0,8,156,2288,41498,1114181],"mindeg2":[0,0,0,0,0,2,2,100,2065,47582]}]}</script>
+<script>
+(() => {
+// Shared helpers for the interactive figures. Each figure inlines this file, and several
+// figures share one page, so the helpers are defined once on window and declared with var.
+var SMW = window.SMW || (() => {
+  const NS = "http://www.w3.org/2000/svg";
+  function el(tag, attrs, parent) {
+    const e = document.createElementNS(NS, tag);
+    for (const k in attrs || {}) e.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  function fmt(x) { return Number(x).toLocaleString("en-US"); }
+  function pct(x) {
+    if (x === 0) return "0%";
+    if (x >= 0.01) return (100 * x).toFixed(1) + "%";
+    return (100 * x).toPrecision(2) + "%";
+  }
+  function num(x) {
+    const r = Math.round(x * 1e4) / 1e4;
+    return (Math.abs(r) < 5e-5 ? 0 : r).toString().replace("-", "−");
+  }
+  function linear(d0, d1, r0, r1) {
+    const f = (v) => r0 + (v - d0) / (d1 - d0 || 1) * (r1 - r0);
+    f.domain = [d0, d1];
+    return f;
+  }
+  function ticks(lo, hi, count) {
+    const span = hi - lo || 1;
+    const raw = span / count;
+    const p = Math.pow(10, Math.floor(Math.log10(raw)));
+    const step = [1, 2, 5, 10].map((m) => m * p).find((s) => s >= raw);
+    const out = [];
+    for (let t = Math.ceil(lo / step) * step; t <= hi + 1e-9; t += step) out.push(Math.round(t / step) * step);
+    return out;
+  }
+  // A tooltip inside the figure's root element, placed next to the pointer.
+  function tooltip(root) {
+    const tip = document.createElement("div");
+    tip.className = "smw-tip";
+    root.appendChild(tip);
+    return {
+      show(evt, html) {
+        tip.innerHTML = html;
+        tip.style.display = "block";
+        const r = root.getBoundingClientRect();
+        let x = evt.clientX - r.left + 12, y = evt.clientY - r.top + 12;
+        const w = tip.offsetWidth;
+        if (x + w > r.width) x = evt.clientX - r.left - w - 12;
+        tip.style.left = x + "px";
+        tip.style.top = y + "px";
+      },
+      hide() { tip.style.display = "none"; },
+    };
+  }
+  // Sequential ramp, light to dark, interpolated in log space between vmin and 1.
+  const RAMP = ["#cce3fd", "#84b9f3", "#338ced", "#2370cd", "#1757ac", "#0e3d7e"];
+  function hex(c) { return [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16)); }
+  function rampColor(t) {
+    t = Math.max(0, Math.min(1, t));
+    const s = t * (RAMP.length - 1), i = Math.min(Math.floor(s), RAMP.length - 2), f = s - i;
+    const a = hex(RAMP[i]), b = hex(RAMP[i + 1]);
+    return "rgb(" + a.map((v, k) => Math.round(v + f * (b[k] - v))).join(",") + ")";
+  }
+  function logColor(v, vmin) {
+    return rampColor((Math.log10(v) - Math.log10(vmin)) / (0 - Math.log10(vmin)));
+  }
+  return { el, fmt, pct, num, linear, ticks, tooltip, rampColor, logColor, RAMP };
+})();
+window.SMW = SMW;
+
+const root = document.getElementById("smw-fig3");
+const DATA = JSON.parse(document.getElementById("smw-fig3-data").textContent);
+const { el, fmt, pct, tooltip } = SMW;
+const tip = tooltip(root);
+const SERIES = [
+  { key: "all", label: "all graphs", color: "var(--smw-a)", shape: "circle" },
+  { key: "mindeg2", label: "minimum degree at least two", color: "var(--smw-b)", shape: "square" },
+];
+const keys = root.querySelector(".keys");
+SERIES.forEach((s) => {
+  const k = document.createElement("span");
+  k.className = "smw-key";
+  const sv = el("svg", { width: 12, height: 12 }, k);
+  if (s.shape === "circle") el("circle", { cx: 6, cy: 6, r: 4.5, fill: s.color }, sv);
+  else el("rect", { x: 1.5, y: 1.5, width: 9, height: 9, fill: s.color }, sv);
+  k.appendChild(document.createTextNode(s.label));
+  keys.appendChild(k);
+});
+
+const ns = DATA.ns, W = 170, H = 128, m = { l: 44, r: 6, t: 4, b: 28 };
+const LOGMIN = -7;
+const x = (n) => m.l + (n - ns[0]) / (ns[ns.length - 1] - ns[0]) * (W - m.l - m.r);
+const y = (v) => m.t + (0 - Math.log10(v)) / (0 - LOGMIN) * (H - m.t - m.b);
+const guides = [];
+const panels = root.querySelector(".smw-panels");
+
+function setGuide(n) {
+  guides.forEach((g) => {
+    if (n === null) { g.style.display = "none"; return; }
+    g.setAttribute("x1", x(n)); g.setAttribute("x2", x(n)); g.style.display = "";
+  });
+}
+
+DATA.matrices.forEach((mat, mi) => {
+  const box = document.createElement("div");
+  const t = document.createElement("div");
+  t.className = "smw-panel-title";
+  t.textContent = mat.name;
+  box.appendChild(t);
+  const svg = el("svg", { width: "100%", viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": mat.name }, box);
+  const ax = el("g", { class: "smw-axis" }, svg);
+  el("line", { x1: m.l, x2: W - m.r, y1: H - m.b, y2: H - m.b }, ax);
+  el("line", { x1: m.l, x2: m.l, y1: m.t, y2: H - m.b }, ax);
+  [0, -2, -4, -6].forEach((e) => {
+    el("line", { x1: m.l, x2: W - m.r, y1: y(10 ** e), y2: y(10 ** e), class: "smw-grid", stroke: "var(--smw-faint)", "stroke-opacity": 0.4 }, svg);
+    const SUP = { 2: "²", 4: "⁴", 6: "⁶" };
+    el("text", { x: m.l - 4, y: y(10 ** e) + 3, "text-anchor": "end", "font-size": 9 }, ax).textContent = e === 0 ? "1" : "10⁻" + SUP[-e];
+  });
+  [2, 4, 6, 8, 10].forEach((n) => {
+    if (n < ns[0]) return;
+    el("text", { x: x(n), y: H - m.b + 12, "text-anchor": "middle", "font-size": 9 }, ax).textContent = n;
+  });
+  el("text", { x: (m.l + W - m.r) / 2, y: H - 1, "text-anchor": "middle", "font-size": 9 }, svg).textContent = "n";
+  if (mi % 4 === 0) {
+    el("text", { x: 9, y: (m.t + H - m.b) / 2, "text-anchor": "middle", "font-size": 9,
+                 transform: `rotate(-90 9 ${(m.t + H - m.b) / 2})` }, svg).textContent = "fraction with a mate";
+  }
+  const guide = el("line", { y1: m.t, y2: H - m.b, stroke: "var(--smw-ink)", "stroke-opacity": 0.35, "stroke-dasharray": "2,2" }, svg);
+  guide.style.display = "none";
+  guides.push(guide);
+  SERIES.forEach((s) => {
+    const counts = mat[s.key], tot = DATA.totals[s.key];
+    let path = "";
+    ns.forEach((n, i) => {
+      if (!tot[i] || !counts[i]) return;
+      const v = counts[i] / tot[i];
+      path += (path && counts[i - 1] && tot[i - 1] ? "L" : "M") + x(n) + "," + y(v);
+    });
+    if (path) el("path", { d: path, fill: "none", stroke: s.color, "stroke-width": 1.4 }, svg);
+    ns.forEach((n, i) => {
+      if (!tot[i] || !counts[i]) return;
+      const v = counts[i] / tot[i];
+      const mk = s.shape === "circle"
+        ? el("circle", { cx: x(n), cy: y(v), r: 2.6, fill: s.color }, svg)
+        : el("rect", { x: x(n) - 2.4, y: y(v) - 2.4, width: 4.8, height: 4.8, fill: s.color }, svg);
+      // A wider invisible target, so small markers are easy to hover.
+      const hit = el("circle", { cx: x(n), cy: y(v), r: 7, fill: "transparent" }, svg);
+      hit.addEventListener("mousemove", (e) => {
+        setGuide(n);
+        tip.show(e, `<b>${mat.name}</b>, n = ${n}<br>${s.label}: ${fmt(counts[i])} of ${fmt(tot[i])} (${pct(v)})`);
+      });
+      hit.addEventListener("mouseleave", () => { setGuide(null); tip.hide(); });
+    });
+  });
+  panels.appendChild(box);
+});
+})();
+</script>
