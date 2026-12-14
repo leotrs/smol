@@ -1,0 +1,243 @@
+<div class="smw smw-fam" id="smw-fig1">
+  <div class="smw-controls">
+    <label>Matrix <select class="mat" aria-label="Matrix"></select></label>
+    <label class="kwrap" hidden>k <select class="kval" aria-label="k"></select></label>
+  </div>
+  <div class="graphs" style="display:flex; flex-wrap:wrap; gap:0.8rem; justify-content:center;"></div>
+  <svg class="spec" width="100%" role="img"></svg>
+</div>
+<style>.smw {
+  --smw-a: light-dark(#257de0, #4c9cf0);
+  --smw-b: light-dark(#e2621f, #f08a52);
+  --smw-c: light-dark(#00936f, #2fc79f);
+  --smw-ink: var(--text-body, #222);
+  --smw-faint: light-dark(#c9ccd1, #4a4f57);
+  --smw-zero: light-dark(#ececec, #2c2f34);
+  --smw-card: light-dark(#ffffff, #1d2024);
+  --smw-edge: light-dark(#e3e5e8, #383c42);
+  position: relative;
+  font-family: inherit;
+  font-size: 0.85rem;
+  color: var(--smw-ink);
+}
+.smw .smw-controls { display: flex; flex-wrap: wrap; gap: 0.6rem 1rem; align-items: center; margin-bottom: 0.6rem; }
+.smw .smw-controls label { display: inline-flex; align-items: center; gap: 0.4rem; }
+.smw select, .smw button {
+  font: inherit; color: var(--smw-ink); background: var(--smw-card);
+  border: 1px solid var(--smw-edge); border-radius: 6px; padding: 0.15rem 0.5rem;
+}
+.smw button[aria-pressed="true"] { border-color: var(--smw-a); color: var(--smw-a); }
+.smw svg { display: block; overflow: visible; }
+.smw svg text { fill: var(--smw-ink); font-family: inherit; }
+.smw .smw-axis line, .smw .smw-axis path { stroke: var(--smw-faint); }
+.smw .smw-grid line { stroke: var(--smw-faint); stroke-opacity: 0.45; }
+.smw .smw-tip {
+  position: absolute; pointer-events: none; display: none; z-index: 5;
+  background: var(--smw-card); border: 1px solid var(--smw-edge); border-radius: 6px;
+  padding: 0.3rem 0.5rem; font-size: 0.8rem; line-height: 1.35; white-space: nowrap;
+  box-shadow: 0 2px 8px light-dark(rgba(0,0,0,0.12), rgba(0,0,0,0.5));
+}
+.smw code, .smw .smw-g6 { font-family: var(--font-mono, monospace); font-size: 0.8rem; }
+.smw .smw-key { display: inline-flex; align-items: center; gap: 0.35rem; margin-right: 0.9rem; }
+/* Always four columns: the sixteen matrices form a 4 x 4 grid. */
+.smw .smw-panels { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.4rem 0.6rem; }
+.smw .smw-panel-title { font-size: 0.78rem; margin: 0 0 0.1rem 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+</style>
+<script type="application/json" id="smw-fig1-data">{"families":[{"name":"Adjacency","key":"adj","graphs":[{"g6":"ECRw","n":6,"m":7,"pos":[[0.753675,0.079631],[1.0,0.566297],[0.051098,1.0],[0.0,0.054071],[0.598212,0.0],[0.372576,0.505993]],"edges":[[0,3],[0,5],[1,4],[1,5],[2,5],[3,5],[4,5]]},{"g6":"EEiW","n":6,"m":7,"pos":[[0.420764,0.692964],[1.0,1.0],[0.0,0.0],[0.737559,0.737561],[0.26244,0.262441],[0.579236,0.307039]],"edges":[[0,3],[0,4],[0,5],[1,3],[2,4],[3,5],[4,5]]}],"kind":"real","spectrum":[-1.903212,-1.0,-1.0,0.193937,1.0,2.709275]},{"name":"Laplacian","key":"kirchhoff","graphs":[{"g6":"EEzO","n":6,"m":8,"pos":[[0.823149,0.483069],[0.318535,0.245534],[0.0,1.0],[0.646553,0.0],[0.302411,0.663235],[1.0,0.166379]],"edges":[[0,3],[0,4],[0,5],[1,3],[1,4],[1,5],[2,4],[3,5]]},{"g6":"EQjo","n":6,"m":8,"pos":[[0.546246,0.182106],[0.38065,1.0],[0.91557,0.40592],[0.0,0.769323],[1.0,0.0],[0.456613,0.593712]],"edges":[[0,2],[0,4],[0,5],[1,3],[1,5],[2,4],[2,5],[3,5]]}],"kind":"real","spectrum":[0.0,0.763932,3.0,3.0,4.0,5.236068]},{"name":"Signless Laplacian","key":"signless","graphs":[{"g6":"DF{","n":5,"m":7,"pos":[[1.0,0.0],[0.913156,1.0],[0.0,0.226579],[0.429681,0.563442],[0.936321,0.448648]],"edges":[[0,3],[0,4],[1,3],[1,4],[2,3],[2,4],[3,4]]},{"g6":"DT{","n":5,"m":7,"pos":[[0.819148,0.095596],[1.0,1.0],[0.0,0.384328],[0.223166,0.0],[0.63779,0.533739]],"edges":[[0,2],[0,3],[0,4],[1,4],[2,3],[2,4],[3,4]]}],"kind":"real","spectrum":[0.627719,2.0,2.0,3.0,6.372281]},{"name":"Normalized Laplacian","key":"lap","graphs":[{"g6":"C]","n":4,"m":4,"pos":[[1.0,0.440211],[0.440211,1.0],[0.0,0.559789],[0.559789,0.0]],"edges":[[0,2],[0,3],[1,2],[1,3]]},{"g6":"CF","n":4,"m":3,"pos":[[1.0,0.0],[0.5,1.0],[0.0,0.0],[0.5,0.333333]],"edges":[[0,3],[1,3],[2,3]]}],"kind":"real","spectrum":[0.0,1.0,1.0,2.0]},{"name":"Non-backtracking","key":"nb","graphs":[{"g6":"CF","n":4,"m":3,"pos":[[1.0,0.0],[0.5,1.0],[0.0,0.0],[0.5,0.333333]],"edges":[[0,3],[1,3],[2,3]]},{"g6":"CU","n":4,"m":3,"pos":[[0.367043,0.332585],[1.0,1.0],[0.0,0.0],[0.696311,0.666031]],"edges":[[0,2],[0,3],[1,3]]}],"kind":"complex","spectrum":[[0.0,0.0],[0.0,0.0],[0.0,0.0],[0.0,0.0],[0.0,0.0],[0.0,0.0]]},{"name":"Non-backtracking Laplacian","key":"nbl","graphs":[{"g6":"CF","n":4,"m":3,"pos":[[1.0,0.0],[0.5,1.0],[0.0,0.0],[0.5,0.333333]],"edges":[[0,3],[1,3],[2,3]]},{"g6":"CU","n":4,"m":3,"pos":[[0.367043,0.332585],[1.0,1.0],[0.0,0.0],[0.696311,0.666031]],"edges":[[0,2],[0,3],[1,3]]}],"kind":"complex","spectrum":[[1.0,0.0],[1.0,0.0],[1.0,0.0],[1.0,0.0],[1.0,0.0],[1.0,0.0]]},{"name":"Distance","key":"dist","graphs":[{"g6":"FCx}w","n":7,"m":13,"pos":[[1.0,0.280778],[0.643238,1.0],[0.0,0.571589],[0.682306,0.0],[0.478741,0.693111],[0.381376,0.386282],[0.806946,0.548359]],"edges":[[0,3],[0,4],[0,6],[1,4],[1,5],[1,6],[2,4],[2,5],[3,5],[3,6],[4,5],[4,6],[5,6]]},{"g6":"FEivw","n":7,"m":13,"pos":[[0.812266,0.000401],[0.831191,1.0],[0.0,0.45946],[1.0,0.490703],[0.215506,0.0],[0.506517,0.21818],[0.507684,0.561172]],"edges":[[0,3],[0,4],[0,5],[0,6],[1,3],[1,6],[2,4],[2,5],[2,6],[3,5],[3,6],[4,6],[5,6]]}],"kind":"real","spectrum":[-3.0,-2.284941,-2.0,-0.70405,-0.44236,0.0,8.431351]},{"name":"Distance Laplacian","key":"distlap","graphs":[{"g6":"FCr~o","n":7,"m":13,"pos":[[0.700766,0.054252],[1.0,0.381871],[0.313861,1.0],[0.0,0.180728],[0.430888,0.0],[0.322968,0.478689],[0.562317,0.526823]],"edges":[[0,3],[0,4],[0,5],[0,6],[1,4],[1,5],[1,6],[2,5],[2,6],[3,5],[3,6],[4,5],[4,6]]},{"g6":"FEhvw","n":7,"m":13,"pos":[[0.874026,0.042487],[0.842052,1.0],[0.0,0.468887],[1.0,0.583072],[0.297874,0.0],[0.391804,0.879786],[0.546975,0.457757]],"edges":[[0,3],[0,4],[0,6],[1,3],[1,5],[1,6],[2,4],[2,5],[2,6],[3,5],[3,6],[4,6],[5,6]]}],"kind":"real","spectrum":[0.0,7.0,8.585786,9.0,10.0,11.414214,12.0]},{"name":"Distance Signless","key":"distsign","graphs":[{"g6":"DF{","n":5,"m":7,"pos":[[1.0,0.0],[0.913156,1.0],[0.0,0.226579],[0.429681,0.563442],[0.936321,0.448648]],"edges":[[0,3],[0,4],[1,3],[1,4],[2,3],[2,4],[3,4]]},{"g6":"DT{","n":5,"m":7,"pos":[[0.819148,0.095596],[1.0,1.0],[0.0,0.384328],[0.223166,0.0],[0.63779,0.533739]],"edges":[[0,2],[0,3],[0,4],[1,4],[2,3],[2,4],[3,4]]}],"kind":"real","spectrum":[3.0,4.0,4.0,4.0,11.0]},{"name":"Normalized Distance","key":"distnorm","graphs":[{"g6":"G?ouVs","n":8,"m":13,"pos":[[1.0,0.392827],[0.861133,0.633604],[0.373053,1.0],[0.199628,0.297019],[0.701173,0.0],[0.0,0.838447],[0.921699,0.021776],[0.585842,0.449204]],"edges":[[0,4],[0,6],[0,7],[1,4],[1,6],[1,7],[2,5],[2,7],[3,5],[3,7],[4,6],[4,7],[6,7]]},{"g6":"GCdbFk","n":8,"m":13,"pos":[[0.435879,0.801616],[0.918619,0.430674],[0.608174,0.0],[0.05972,0.635392],[0.0,1.0],[0.317558,0.165066],[1.0,0.173146],[0.514319,0.415743]],"edges":[[0,3],[0,4],[0,7],[1,5],[1,6],[1,7],[2,5],[2,6],[2,7],[3,4],[3,7],[5,7],[6,7]]}],"kind":"real","spectrum":[0.0,1.0,1.039502,1.090909,1.11338,1.166667,1.166667,1.422876]},{"name":"Eccentricity","key":"ecc","graphs":[{"g6":"DCw","n":5,"m":4,"pos":[[0.6681,0.358213],[1.0,1.0],[0.0,0.882625],[0.771357,0.0],[0.559788,0.733932]],"edges":[[0,3],[0,4],[1,4],[2,4]]},{"g6":"DQw","n":5,"m":5,"pos":[[1.0,0.07402],[0.333997,0.185463],[0.934293,1.0],[0.0,0.0],[0.673088,0.373711]],"edges":[[0,2],[0,4],[1,3],[1,4],[2,4]]}],"kind":"real","spectrum":[-5.375169,-1.052405,0.0,1.052405,5.375169]},{"name":"k-blocking family","key":"kblock_family","graphs":[{"g6":"DC{","n":5,"m":5,"pos":[[1.0,0.147429],[0.924051,1.0],[0.0,0.729904],[0.495618,0.0],[0.580576,0.536726]],"edges":[[0,3],[0,4],[1,4],[2,4],[3,4]]},{"g6":"DEk","n":5,"m":5,"pos":[[1.0,0.183526],[0.887741,1.0],[0.0,0.0],[0.778595,0.57412],[0.466478,0.222535]],"edges":[[0,3],[0,4],[1,3],[2,4],[3,4]]},{"g6":"DQw","n":5,"m":5,"pos":[[1.0,0.07402],[0.333997,0.185463],[0.934293,1.0],[0.0,0.0],[0.673088,0.373711]],"edges":[[0,2],[0,4],[1,3],[1,4],[2,4]]}],"kind":"kblock","ks":[2],"spectrum":{"2":[[-0.5,0.866025],[-0.5,-0.866025],[1.0,0.0],[-0.5,0.866025],[-0.5,-0.866025],[1.0,0.0]]}},{"name":"Yoon 2-Laplacian","key":"yoon2","graphs":[{"g6":"ICrbvh{n_","n":10,"m":26,"pos":[[1.0,0.391836],[0.817529,0.645424],[0.0,0.317434],[0.282666,0.272238],[0.733956,1.0],[0.556178,0.25476],[0.188538,0.888845],[0.682852,0.0],[0.166374,0.684393],[0.506036,0.641005]],"edges":[[0,3],[0,4],[0,5],[0,7],[0,9],[1,4],[1,5],[1,6],[1,7],[1,8],[2,5],[2,6],[2,7],[2,8],[2,9],[3,6],[3,7],[3,8],[3,9],[4,6],[4,8],[4,9],[5,7],[5,8],[5,9],[6,9]]},{"g6":"ICxvFh]n_","n":10,"m":26,"pos":[[1.0,0.585081],[0.116824,0.010227],[0.930991,0.292793],[0.397852,1.0],[0.531102,0.159452],[0.170347,0.660826],[0.65934,0.0],[0.489481,0.54333],[0.0,0.356356],[0.726257,0.713586]],"edges":[[0,3],[0,4],[0,6],[0,7],[0,9],[1,4],[1,5],[1,6],[1,7],[1,8],[2,4],[2,5],[2,6],[2,7],[2,9],[3,5],[3,7],[3,8],[3,9],[4,8],[4,9],[5,7],[5,8],[5,9],[6,8],[6,9]]}],"kind":"real","spectrum":[0.0,3.01428,3.193292,3.707118,4.422671,4.5,6.209053,7.506986,8.585727,9.860873]},{"name":"Yoon 3-Laplacian","key":"yoon3","graphs":[{"g6":"ICpdbj[N_","n":10,"m":22,"pos":[[0.864921,0.158224],[0.676724,1.0],[0.0,0.405924],[0.523495,0.234613],[1.0,0.585547],[0.329628,0.872705],[0.312497,0.0],[0.137845,0.72217],[0.747391,0.628255],[0.398029,0.455514]],"edges":[[0,3],[0,4],[0,6],[0,8],[1,4],[1,5],[1,7],[1,8],[2,5],[2,6],[2,7],[2,9],[3,6],[3,7],[3,8],[3,9],[4,8],[4,9],[5,7],[5,8],[5,9],[6,9]]},{"g6":"ICXedrMn?","n":10,"m":22,"pos":[[0.782722,0.383331],[0.122028,0.070767],[0.186205,1.0],[1.0,0.555645],[0.22997,0.583417],[0.0,0.51371],[0.73194,0.0],[0.694012,0.896994],[0.383184,0.162679],[0.5121,0.739228]],"edges":[[0,3],[0,6],[0,7],[0,8],[0,9],[1,4],[1,5],[1,6],[1,8],[2,4],[2,5],[2,7],[2,9],[3,6],[3,7],[3,9],[4,7],[4,8],[4,9],[5,8],[5,9],[6,8]]}],"kind":"real","spectrum":[0.0,1.921018,1.9738,3.620718,5.055556,5.09049,5.438889,6.903369,8.319044,10.032672]},{"name":"Non-3-cycling","key":"non3cyc","graphs":[{"g6":"E?rw","n":6,"m":7,"pos":[[1.0,0.083634],[0.893063,0.611629],[0.289834,1.0],[0.0,0.166976],[0.669533,0.0],[0.475369,0.428605]],"edges":[[0,4],[0,5],[1,4],[1,5],[2,5],[3,5],[4,5]]},{"g6":"EQjo","n":6,"m":8,"pos":[[0.546246,0.182106],[0.38065,1.0],[0.91557,0.40592],[0.0,0.769323],[1.0,0.0],[0.456613,0.593712]],"edges":[[0,2],[0,4],[0,5],[1,3],[1,5],[2,4],[2,5],[3,5]]}],"kind":"complex","spectrum":[[-1.0,0.0],[-1.0,0.0],[0.0,-1.0],[0.0,-1.0],[0.0,0.0],[0.0,0.0],[0.0,0.0],[0.0,0.0],[0.0,0.0],[0.0,0.0],[0.0,0.0],[0.0,0.0],[0.0,0.0],[0.0,0.0],[0.0,0.0],[0.0,0.0],[0.0,0.0],[0.0,0.0],[0.0,0.0],[0.0,0.0],[0.0,0.0],[0.0,0.0],[0.0,0.0],[0.0,0.0],[0.0,0.0],[0.0,0.0],[0.0,1.0],[0.0,1.0],[1.0,0.0],[1.0,0.0]]},{"name":"Non-4-cycling","key":"non4cyc","graphs":[{"g6":"ECro","n":6,"m":7,"pos":[[0.450195,0.042608],[0.98382,0.496235],[0.215666,1.0],[0.0,0.217012],[1.0,0.0],[0.407876,0.537653]],"edges":[[0,3],[0,4],[0,5],[1,4],[1,5],[2,5],[3,5]]},{"g6":"EEio","n":6,"m":7,"pos":[[0.72385,0.326715],[1.0,1.0],[0.0,0.213118],[0.730172,0.691158],[0.438834,0.0],[0.28562,0.539539]],"edges":[[0,3],[0,4],[0,5],[1,3],[2,4],[2,5],[3,5]]}],"kind":"complex","spectrum":[[-0.809017,-0.587785],[-0.809017,-0.587785],[-0.809017,0.587785],[-0.809017,0.587785],[0.0,0.0],[0.0,0.0],[0.0,0.0],[0.0,0.0],[0.0,0.0],[0.0,0.0],[0.0,0.0],[0.0,0.0],[0.0,0.0],[0.0,0.0],[0.0,0.0],[0.0,0.0],[0.0,0.0],[0.0,0.0],[0.0,0.0],[0.0,0.0],[0.0,0.0],[0.0,0.0],[0.309017,-0.951057],[0.309017,-0.951057],[0.309017,0.951057],[0.309017,0.951057],[1.0,0.0],[1.0,0.0]]}]}</script>
+<script>
+(() => {
+// Shared helpers for the interactive figures. Each figure inlines this file, and several
+// figures share one page, so the helpers are defined once on window and declared with var.
+var SMW = window.SMW || (() => {
+  const NS = "http://www.w3.org/2000/svg";
+  function el(tag, attrs, parent) {
+    const e = document.createElementNS(NS, tag);
+    for (const k in attrs || {}) e.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  function fmt(x) { return Number(x).toLocaleString("en-US"); }
+  function pct(x) {
+    if (x === 0) return "0%";
+    if (x >= 0.01) return (100 * x).toFixed(1) + "%";
+    return (100 * x).toPrecision(2) + "%";
+  }
+  function num(x) {
+    const r = Math.round(x * 1e4) / 1e4;
+    return (Math.abs(r) < 5e-5 ? 0 : r).toString().replace("-", "−");
+  }
+  function linear(d0, d1, r0, r1) {
+    const f = (v) => r0 + (v - d0) / (d1 - d0 || 1) * (r1 - r0);
+    f.domain = [d0, d1];
+    return f;
+  }
+  function ticks(lo, hi, count) {
+    const span = hi - lo || 1;
+    const raw = span / count;
+    const p = Math.pow(10, Math.floor(Math.log10(raw)));
+    const step = [1, 2, 5, 10].map((m) => m * p).find((s) => s >= raw);
+    const out = [];
+    for (let t = Math.ceil(lo / step) * step; t <= hi + 1e-9; t += step) out.push(Math.round(t / step) * step);
+    return out;
+  }
+  // A tooltip inside the figure's root element, placed next to the pointer.
+  function tooltip(root) {
+    const tip = document.createElement("div");
+    tip.className = "smw-tip";
+    root.appendChild(tip);
+    return {
+      show(evt, html) {
+        tip.innerHTML = html;
+        tip.style.display = "block";
+        const r = root.getBoundingClientRect();
+        let x = evt.clientX - r.left + 12, y = evt.clientY - r.top + 12;
+        const w = tip.offsetWidth;
+        if (x + w > r.width) x = evt.clientX - r.left - w - 12;
+        tip.style.left = x + "px";
+        tip.style.top = y + "px";
+      },
+      hide() { tip.style.display = "none"; },
+    };
+  }
+  // Sequential ramp, light to dark, interpolated in log space between vmin and 1.
+  const RAMP = ["#cce3fd", "#84b9f3", "#338ced", "#2370cd", "#1757ac", "#0e3d7e"];
+  function hex(c) { return [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16)); }
+  function rampColor(t) {
+    t = Math.max(0, Math.min(1, t));
+    const s = t * (RAMP.length - 1), i = Math.min(Math.floor(s), RAMP.length - 2), f = s - i;
+    const a = hex(RAMP[i]), b = hex(RAMP[i + 1]);
+    return "rgb(" + a.map((v, k) => Math.round(v + f * (b[k] - v))).join(",") + ")";
+  }
+  function logColor(v, vmin) {
+    return rampColor((Math.log10(v) - Math.log10(vmin)) / (0 - Math.log10(vmin)));
+  }
+  return { el, fmt, pct, num, linear, ticks, tooltip, rampColor, logColor, RAMP };
+})();
+window.SMW = SMW;
+
+const root = document.getElementById("smw-fig1");
+const DATA = JSON.parse(document.getElementById("smw-fig1-data").textContent);
+const { el, num, linear, ticks, tooltip } = SMW;
+const tip = tooltip(root);
+const COLOR = "var(--smw-a)";      // graph nodes
+const EIG = "var(--smw-b)";        // eigenvalues
+const sel = root.querySelector(".mat"), kwrap = root.querySelector(".kwrap"), ksel = root.querySelector(".kval");
+DATA.families.forEach((f, i) => sel.appendChild(new Option(f.name, i)));
+
+function drawGraphs(f) {
+  const box = root.querySelector(".graphs");
+  box.innerHTML = "";
+  f.graphs.forEach((g) => {
+    const fig = document.createElement("div");
+    fig.style.textAlign = "center";
+    const W = 170, H = 140, pad = 12;
+    const svg = el("svg", { width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: "img",
+                            "aria-label": `graph ${g.g6}` }, fig);
+    const X = (p) => pad + p[0] * (W - 2 * pad), Y = (p) => pad + p[1] * (H - 2 * pad);
+    g.edges.forEach(([a, b]) => el("line", { x1: X(g.pos[a]), y1: Y(g.pos[a]), x2: X(g.pos[b]), y2: Y(g.pos[b]),
+                                             stroke: "var(--smw-ink)", "stroke-opacity": 0.55, "stroke-width": 1.2 }, svg));
+    g.pos.forEach((p) => el("circle", { cx: X(p), cy: Y(p), r: 4.2, fill: COLOR }, svg));
+    const cap = document.createElement("div");
+    cap.className = "smw-g6";
+    cap.textContent = g.g6;
+    fig.appendChild(cap);
+    box.appendChild(fig);
+  });
+}
+
+// Equal eigenvalues are drawn once, with their multiplicity next to the marker.
+function grouped(list) {
+  const m = new Map();
+  list.forEach((z) => {
+    const re = Array.isArray(z) ? z[0] : z, im = Array.isArray(z) ? z[1] : 0;
+    const key = Math.round(re * 1e4) + "," + Math.round(im * 1e4);
+    const e = m.get(key) || { re, im, k: 0 };
+    e.k += 1;
+    m.set(key, e);
+  });
+  return [...m.values()];
+}
+
+function label(z) {
+  if (Math.abs(z.im) < 5e-5) return num(z.re);
+  return num(z.re) + (z.im < 0 ? " − " : " + ") + num(Math.abs(z.im)) + "i";
+}
+
+function point(svg, px, py, z) {
+  const c = el("circle", { cx: px, cy: py, r: 5, fill: EIG, "fill-opacity": 0.9 }, svg);
+  c.addEventListener("mousemove", (e) => tip.show(e, `<b>${label(z)}</b>${z.k > 1 ? " (multiplicity " + z.k + ")" : ""}`));
+  c.addEventListener("mouseleave", () => tip.hide());
+  if (z.k > 1) el("text", { x: px + 7, y: py - 6, "font-size": 10 }, svg).textContent = z.k;
+}
+
+function drawReal(svg, spectrum) {
+  const W = 640, H = 82, left = 20, right = 20, y = 24, axisY = 40;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  let lo = Math.min(...spectrum), hi = Math.max(...spectrum);
+  const padv = (hi - lo) * 0.06 || 0.5;
+  lo -= padv; hi += padv;
+  const x = linear(lo, hi, left, W - right);
+  const ax = el("g", { class: "smw-axis" }, svg);
+  el("line", { x1: left, x2: W - right, y1: axisY, y2: axisY }, ax);
+  ticks(lo, hi, 7).forEach((t) => {
+    el("line", { x1: x(t), x2: x(t), y1: axisY, y2: axisY + 4 }, ax);
+    el("text", { x: x(t), y: axisY + 17, "text-anchor": "middle", "font-size": 11 }, ax).textContent = num(t);
+  });
+  el("text", { x: (left + W - right) / 2, y: axisY + 34, "text-anchor": "middle", "font-size": 11 }, svg).textContent = "eigenvalue";
+  grouped(spectrum).forEach((z) => point(svg, x(z.re), y, z));
+}
+
+function drawComplex(svg, spectrum) {
+  const W = 640, H = 320, m = { l: 50, r: 20, t: 12, b: 34 };
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  const res = spectrum.map((z) => z[0]), ims = spectrum.map((z) => Math.abs(z[1]));
+  const lo = Math.min(...res, 0), hi = Math.max(...res, 0), ym = Math.max(...ims, 0.5);
+  const pw = W - m.l - m.r, ph = H - m.t - m.b;
+  // Same scale on both axes, so the geometry of the spectrum is not distorted.
+  const scale = Math.min(pw / ((hi - lo) * 1.12 || 1), ph / (2 * ym * 1.12));
+  const cx = (lo + hi) / 2;
+  const x = (v) => m.l + pw / 2 + (v - cx) * scale, y = (v) => m.t + ph / 2 - v * scale;
+  const xlo = cx - pw / 2 / scale, xhi = cx + pw / 2 / scale, yhi = ph / 2 / scale;
+  const ax = el("g", { class: "smw-axis" }, svg);
+  el("line", { x1: m.l, x2: W - m.r, y1: H - m.b, y2: H - m.b }, ax);
+  el("line", { x1: m.l, x2: m.l, y1: m.t, y2: H - m.b }, ax);
+  ticks(xlo, xhi, 8).forEach((t) => {
+    el("line", { x1: x(t), x2: x(t), y1: H - m.b, y2: H - m.b + 4 }, ax);
+    el("text", { x: x(t), y: H - m.b + 17, "text-anchor": "middle", "font-size": 11 }, ax).textContent = num(t);
+  });
+  ticks(-yhi, yhi, 6).forEach((t) => {
+    el("line", { x1: m.l - 4, x2: m.l, y1: y(t), y2: y(t) }, ax);
+    el("text", { x: m.l - 7, y: y(t) + 4, "text-anchor": "end", "font-size": 11 }, ax).textContent = num(t);
+  });
+  const grid = el("g", { class: "smw-grid" }, svg);
+  el("line", { x1: m.l, x2: W - m.r, y1: y(0), y2: y(0) }, grid);
+  if (xlo < 0 && xhi > 0) el("line", { x1: x(0), x2: x(0), y1: m.t, y2: H - m.b }, grid);
+  el("text", { x: W - m.r, y: H - m.b - 6, "text-anchor": "end", "font-size": 11 }, svg).textContent = "Re";
+  el("text", { x: m.l + 6, y: m.t + 10, "font-size": 11 }, svg).textContent = "Im";
+  grouped(spectrum).forEach((z) => point(svg, x(z.re), y(z.im), z));
+}
+
+function draw() {
+  const f = DATA.families[+sel.value];
+  drawGraphs(f);
+  const svg = root.querySelector(".spec");
+  svg.innerHTML = "";
+  let spectrum = f.spectrum;
+  if (f.kind === "kblock") {
+    const keep = ksel.value;
+    ksel.innerHTML = "";
+    f.ks.forEach((k) => ksel.appendChild(new Option(k, k)));
+    if (f.ks.map(String).includes(keep)) ksel.value = keep;
+    kwrap.hidden = false;
+    spectrum = f.spectrum[ksel.value];
+  } else {
+    kwrap.hidden = true;
+  }
+  if (f.kind === "real") drawReal(svg, spectrum);
+  else drawComplex(svg, spectrum);
+}
+sel.addEventListener("change", draw);
+ksel.addEventListener("change", draw);
+draw();
+})();
+</script>

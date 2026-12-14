@@ -1,0 +1,79 @@
+<div class="smw smw-heat" id="__ID__">
+  <div class="smw-controls scale"></div>
+  <div class="smw-panels"></div>
+</div>
+<style>/*CSS*/</style>
+<script type="application/json" id="__ID__-data">__DATA__</script>
+<script>
+(() => {
+/*JS*/
+const root = document.getElementById("__ID__");
+const DATA = JSON.parse(document.getElementById("__ID__-data").textContent);
+const { el, fmt, pct, tooltip, logColor } = SMW;
+const tip = tooltip(root);
+const NMAX = 10, MMAX = 45, vmin = DATA.vmin;
+const W = 170, H = 120, m = { l: 22, r: 4, t: 4, b: 20 };
+const cw = (W - m.l - m.r) / (MMAX + 1), ch = (H - m.t - m.b) / NMAX;
+const cx = (mm) => m.l + mm * cw, cy = (n) => m.t + (NMAX - n) * ch;
+
+// Colour scale: one row of swatches with the end values.
+const scale = root.querySelector(".scale");
+scale.appendChild(document.createTextNode("fraction with a mate"));
+const bar = el("svg", { width: 220, height: 28, role: "img", "aria-label": "colour scale" }, scale);
+for (let i = 0; i < 40; i++) {
+  const v = 10 ** (Math.log10(vmin) * (1 - i / 39));
+  el("rect", { x: 10 + i * 5, y: 2, width: 5.5, height: 10, fill: logColor(v, vmin) }, bar);
+}
+el("text", { x: 10, y: 25, "font-size": 10 }, bar).textContent = pct(vmin);
+el("text", { x: 210, y: 25, "font-size": 10, "text-anchor": "end" }, bar).textContent = "100%";
+const z = document.createElement("span");
+z.className = "smw-key";
+const zs = el("svg", { width: 12, height: 12 }, z);
+el("rect", { x: 1, y: 1, width: 10, height: 10, fill: "var(--smw-zero)" }, zs);
+z.appendChild(document.createTextNode("0%"));
+scale.appendChild(z);
+
+const outlines = [];
+function setOutline(n, mm) {
+  outlines.forEach((o) => {
+    if (n === null) { o.style.display = "none"; return; }
+    o.setAttribute("x", cx(mm)); o.setAttribute("y", cy(n)); o.style.display = "";
+  });
+}
+
+const panels = root.querySelector(".smw-panels");
+DATA.matrices.forEach((mat) => {
+  const box = document.createElement("div");
+  const t = document.createElement("div");
+  t.className = "smw-panel-title";
+  t.textContent = mat.name;
+  box.appendChild(t);
+  const svg = el("svg", { width: "100%", viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": mat.name }, box);
+  DATA.cells.forEach(([n, mm, g], i) => {
+    const c = mat.counts[i];
+    const r = el("rect", { x: cx(mm), y: cy(n), width: cw + 0.3, height: ch + 0.3,
+                           fill: c ? logColor(c / g, vmin) : "var(--smw-zero)" }, svg);
+    r.addEventListener("mousemove", (e) => {
+      setOutline(n, mm);
+      tip.show(e, `<b>${mat.name}</b><br>n = ${n}, m = ${mm}: ${fmt(c)} of ${fmt(g)} graphs (${pct(c / g)})`);
+    });
+    r.addEventListener("mouseleave", () => { setOutline(null); tip.hide(); });
+  });
+  const ax = el("g", { class: "smw-axis" }, svg);
+  el("line", { x1: m.l, x2: W - m.r, y1: H - m.b, y2: H - m.b }, ax);
+  el("line", { x1: m.l, x2: m.l, y1: m.t, y2: H - m.b }, ax);
+  [0, 15, 30, 45].forEach((mm) => {
+    el("text", { x: cx(mm) + cw / 2, y: H - m.b + 11, "text-anchor": "middle", "font-size": 9 }, ax).textContent = mm;
+  });
+  [2, 4, 6, 8, 10].forEach((n) => {
+    el("text", { x: m.l - 3, y: cy(n) + ch / 2 + 3, "text-anchor": "end", "font-size": 9 }, ax).textContent = n;
+  });
+  el("text", { x: W - m.r, y: H - 2, "text-anchor": "end", "font-size": 9 }, svg).textContent = "m";
+  el("text", { x: 2, y: m.t + 8, "font-size": 9 }, svg).textContent = "n";
+  const o = el("rect", { width: cw + 0.3, height: ch + 0.3, fill: "none", stroke: "var(--smw-b)", "stroke-width": 1.5, "pointer-events": "none" }, svg);
+  o.style.display = "none";
+  outlines.push(o);
+  panels.appendChild(box);
+});
+})();
+</script>

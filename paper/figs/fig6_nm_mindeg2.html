@@ -1,0 +1,183 @@
+<div class="smw smw-heat" id="smw-fig6">
+  <div class="smw-controls scale"></div>
+  <div class="smw-panels"></div>
+</div>
+<style>.smw {
+  --smw-a: light-dark(#257de0, #4c9cf0);
+  --smw-b: light-dark(#e2621f, #f08a52);
+  --smw-c: light-dark(#00936f, #2fc79f);
+  --smw-ink: var(--text-body, #222);
+  --smw-faint: light-dark(#c9ccd1, #4a4f57);
+  --smw-zero: light-dark(#ececec, #2c2f34);
+  --smw-card: light-dark(#ffffff, #1d2024);
+  --smw-edge: light-dark(#e3e5e8, #383c42);
+  position: relative;
+  font-family: inherit;
+  font-size: 0.85rem;
+  color: var(--smw-ink);
+}
+.smw .smw-controls { display: flex; flex-wrap: wrap; gap: 0.6rem 1rem; align-items: center; margin-bottom: 0.6rem; }
+.smw .smw-controls label { display: inline-flex; align-items: center; gap: 0.4rem; }
+.smw select, .smw button {
+  font: inherit; color: var(--smw-ink); background: var(--smw-card);
+  border: 1px solid var(--smw-edge); border-radius: 6px; padding: 0.15rem 0.5rem;
+}
+.smw button[aria-pressed="true"] { border-color: var(--smw-a); color: var(--smw-a); }
+.smw svg { display: block; overflow: visible; }
+.smw svg text { fill: var(--smw-ink); font-family: inherit; }
+.smw .smw-axis line, .smw .smw-axis path { stroke: var(--smw-faint); }
+.smw .smw-grid line { stroke: var(--smw-faint); stroke-opacity: 0.45; }
+.smw .smw-tip {
+  position: absolute; pointer-events: none; display: none; z-index: 5;
+  background: var(--smw-card); border: 1px solid var(--smw-edge); border-radius: 6px;
+  padding: 0.3rem 0.5rem; font-size: 0.8rem; line-height: 1.35; white-space: nowrap;
+  box-shadow: 0 2px 8px light-dark(rgba(0,0,0,0.12), rgba(0,0,0,0.5));
+}
+.smw code, .smw .smw-g6 { font-family: var(--font-mono, monospace); font-size: 0.8rem; }
+.smw .smw-key { display: inline-flex; align-items: center; gap: 0.35rem; margin-right: 0.9rem; }
+/* Always four columns: the sixteen matrices form a 4 x 4 grid. */
+.smw .smw-panels { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.4rem 0.6rem; }
+.smw .smw-panel-title { font-size: 0.78rem; margin: 0 0 0.1rem 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+</style>
+<script type="application/json" id="smw-fig6-data">{"vmin":1.7141471132477003e-06,"cells":[[3,3,1],[4,4,1],[4,5,1],[4,6,1],[5,5,1],[5,6,3],[5,7,3],[5,8,2],[5,9,1],[5,10,1],[6,6,2],[6,7,5],[6,8,11],[6,9,15],[6,10,12],[6,11,8],[6,12,5],[6,13,2],[6,14,1],[6,15,1],[7,7,2],[7,8,9],[7,9,32],[7,10,63],[7,11,89],[7,12,97],[7,13,82],[7,14,59],[7,15,38],[7,16,20],[7,17,10],[7,18,5],[7,19,2],[7,20,1],[7,21,1],[8,8,3],[8,9,16],[8,10,76],[8,11,234],[8,12,515],[8,13,846],[8,14,1113],[8,15,1214],[8,16,1120],[8,17,887],[8,18,623],[8,19,386],[8,20,215],[8,21,112],[8,22,55],[8,23,24],[8,24,11],[8,25,5],[8,26,2],[8,27,1],[8,28,1],[9,9,4],[9,10,25],[9,11,162],[9,12,730],[9,13,2305],[9,14,5565],[9,15,10730],[9,16,17120],[9,17,23208],[9,18,27214],[9,19,27930],[9,20,25390],[9,21,20585],[9,22,14976],[9,23,9844],[9,24,5886],[9,25,3210],[9,26,1621],[9,27,765],[9,28,342],[9,29,147],[9,30,63],[9,31,25],[9,32,11],[9,33,5],[9,34,2],[9,35,1],[9,36,1],[10,10,5],[10,11,39],[10,12,332],[10,13,1983],[10,14,8699],[10,15,29143],[10,16,78014],[10,17,173328],[10,18,328144],[10,19,539509],[10,20,781678],[10,21,1008941],[10,22,1169657],[10,23,1225731],[10,24,1166761],[10,25,1012448],[10,26,803240],[10,27,583996],[10,28,389793],[10,29,239367],[10,30,135573],[10,31,71000],[10,32,34548],[10,33,15729],[10,34,6743],[10,35,2763],[10,36,1100],[10,37,427],[10,38,165],[10,39,66],[10,40,26],[10,41,11],[10,42,5],[10,43,2],[10,44,1],[10,45,1]],"matrices":[{"key":"adj","name":"Adjacency","counts":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,6,8,4,2,2,2,0,0,0,0,0,0,0,2,6,40,78,124,163,136,87,62,30,10,4,2,0,0,0,0,0,0,0,0,2,33,166,631,1470,2749,4109,4919,5171,4550,3569,2419,1492,787,393,162,63,18,8,2,0,0,0,0,0,0,0,0,8,52,598,2687,9834,25471,55746,99376,155326,209015,247209,261174,249415,213521,165256,116980,75646,44518,24260,11916,5430,2188,840,290,94,26,6,2,0,0,0,0,0,0]},{"key":"kirchhoff","name":"Laplacian","counts":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4,9,18,18,10,5,0,0,0,0,0,0,0,0,10,35,82,142,214,187,155,111,91,69,39,14,7,0,0,0,0,0,0,0,0,12,92,347,935,1844,2828,3551,3895,4160,4030,3420,2569,1635,952,535,306,156,60,19,7,0,0,0,0,0,0,0,0,28,275,1370,4638,11960,24796,43980,67088,93951,121558,142132,147728,136449,114082,89471,67128,47237,31085,18735,10407,5453,2722,1279,568,237,75,21,7,0,0,0,0,0,0]},{"key":"signless","name":"Signless Laplacian","counts":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,2,0,0,0,0,0,0,0,5,8,10,6,2,2,2,2,0,0,0,0,0,2,19,43,83,123,121,92,80,60,49,26,14,5,4,2,2,0,0,0,0,0,2,20,116,383,842,1319,1652,1766,1822,1766,1530,1046,638,398,272,147,84,38,22,7,4,2,2,0,0,0,0,0,2,54,395,1692,4941,11132,20217,31253,43226,54948,63641,66398,61888,52232,41081,30605,21316,13565,7852,4175,2212,1176,588,259,128,60,27,9,4,2,2,0,0,0]},{"key":"lap","name":"Normalized Laplacian","counts":[0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,1,0,2,0,1,0,0,0,0,0,0,0,0,0,0,0,1,2,2,1,1,0,2,0,0,2,0,0,0,0,0,0,0,0,0,2,8,10,20,38,47,39,41,18,9,4,3,0,0,0,0,2,2,0,0,0,0,0,0,0,0,0,0,8,18,75,161,293,511,912,1318,1815,2201,2286,2093,1768,1208,724,420,188,64,28,10,2,4,2,2,3,0,0,0,0,0,0,0,0,0]},{"key":"dist","name":"Distance","counts":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,6,6,4,2,2,0,0,0,0,0,0,0,0,0,0,8,44,100,131,120,83,51,30,10,4,2,0,0,0,0,0,0,0,0,0,0,18,90,321,969,1980,3135,3903,3792,3163,2212,1416,757,381,158,61,18,6,2,0,0,0,0,0,0,0,0,0,0,20,202,964,3350,9863,24463,51603,91192,135874,172608,188129,177029,146482,108560,72292,43310,23830,11754,5374,2178,831,280,86,22,6,2,0,0,0,0,0,0]},{"key":"distlap","name":"Distance Laplacian","counts":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4,8,14,10,5,0,0,0,0,0,0,0,0,0,2,6,38,86,106,104,85,76,65,39,14,7,0,0,0,0,0,0,0,0,0,1,24,92,283,647,1160,1821,2567,3091,2936,2359,1538,916,522,303,156,60,19,7,0,0,0,0,0,0,0,0,0,7,79,358,1072,2589,5578,12152,25876,48455,75090,95549,101377,93413,78534,61863,45027,30194,18393,10276,5414,2710,1276,568,237,75,21,7,0,0,0,0,0,0]},{"key":"distsign","name":"Distance signless Lap.","counts":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,2,0,0,0,0,0,0,0,2,4,8,6,2,2,2,2,0,0,0,0,0,0,0,2,14,37,62,56,57,49,47,26,14,5,4,2,2,0,0,0,0,0,0,0,0,2,56,186,383,598,971,1262,1300,954,595,372,261,145,84,38,22,7,4,2,2,0,0,0,0,0,0,0,0,2,82,418,1329,3481,8333,17464,29537,39453,43156,40678,34963,27839,20222,13157,7700,4112,2182,1167,584,259,128,60,27,9,4,2,2,0,0,0]},{"key":"distnorm","name":"Normalized distance Lap.","counts":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,2,2,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,1,0,10,58,188,457,829,1162,1332,1283,979,630,368,166,58,26,8,0,0,0,0,0,0,0,0,1,0,0,0,0,0]},{"key":"ecc","name":"Eccentricity","counts":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4,12,17,14,10,3,0,4,0,0,0,0,0,0,0,7,50,164,300,367,339,263,189,93,73,25,18,4,2,0,0,0,0,0,0,0,9,110,597,1965,4588,8003,10665,11305,10081,8037,5830,4079,2627,1585,934,431,249,86,39,7,1,0,1,0,0,0,0,0,14,223,1648,7906,27243,72834,158028,283723,424055,530115,562519,520103,434415,339282,253003,180247,124756,79021,48362,25722,13724,5968,2692,917,329,102,19,2,0,0,0,0,0,0,0]},{"key":"yoon2","name":"Yoon 2-Laplacian","counts":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4,8,16,24,26,26,24,16,8,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]},{"key":"yoon3","name":"Yoon 3-Laplacian","counts":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4,2,4,4,2,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]},{"key":"nb","name":"Non-backtracking","counts":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,2,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,12,24,62,162,362,634,983,1329,1492,1490,1333,989,628,368,166,60,26,8,0,0,0,0,0,0,0,0,0,0,0,0,0,0]},{"key":"nbl","name":"NB Laplacian","counts":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4,8,16,24,26,26,24,16,8,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]},{"key":"kblock_family","name":"k-blocking family","counts":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,8,8,6,4,14,14,18,28,28,26,24,16,8,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]},{"key":"non3cyc","name":"Non-3-cycling","counts":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,2,4,2,0,0,0,0,0,0,0,0,0,0,0,0,13,44,56,44,26,10,2,0,0,0,0,0,0,0,0,0,0,0,0,0,2,42,207,493,740,807,702,498,283,133,48,12,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,6,98,667,2477,5941,10298,14173,16174,15655,13003,9292,5781,3108,1444,574,197,54,12,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]},{"key":"non4cyc","name":"Non-4-cycling","counts":[0,0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,1,6,26,45,19,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,32,168,400,519,438,271,151,61,20,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,6,80,630,2359,5140,7477,8362,7718,6172,4383,2752,1467,677,263,78,16,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]}]}</script>
+<script>
+(() => {
+// Shared helpers for the interactive figures. Each figure inlines this file, and several
+// figures share one page, so the helpers are defined once on window and declared with var.
+var SMW = window.SMW || (() => {
+  const NS = "http://www.w3.org/2000/svg";
+  function el(tag, attrs, parent) {
+    const e = document.createElementNS(NS, tag);
+    for (const k in attrs || {}) e.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  function fmt(x) { return Number(x).toLocaleString("en-US"); }
+  function pct(x) {
+    if (x === 0) return "0%";
+    if (x >= 0.01) return (100 * x).toFixed(1) + "%";
+    return (100 * x).toPrecision(2) + "%";
+  }
+  function num(x) {
+    const r = Math.round(x * 1e4) / 1e4;
+    return (Math.abs(r) < 5e-5 ? 0 : r).toString().replace("-", "−");
+  }
+  function linear(d0, d1, r0, r1) {
+    const f = (v) => r0 + (v - d0) / (d1 - d0 || 1) * (r1 - r0);
+    f.domain = [d0, d1];
+    return f;
+  }
+  function ticks(lo, hi, count) {
+    const span = hi - lo || 1;
+    const raw = span / count;
+    const p = Math.pow(10, Math.floor(Math.log10(raw)));
+    const step = [1, 2, 5, 10].map((m) => m * p).find((s) => s >= raw);
+    const out = [];
+    for (let t = Math.ceil(lo / step) * step; t <= hi + 1e-9; t += step) out.push(Math.round(t / step) * step);
+    return out;
+  }
+  // A tooltip inside the figure's root element, placed next to the pointer.
+  function tooltip(root) {
+    const tip = document.createElement("div");
+    tip.className = "smw-tip";
+    root.appendChild(tip);
+    return {
+      show(evt, html) {
+        tip.innerHTML = html;
+        tip.style.display = "block";
+        const r = root.getBoundingClientRect();
+        let x = evt.clientX - r.left + 12, y = evt.clientY - r.top + 12;
+        const w = tip.offsetWidth;
+        if (x + w > r.width) x = evt.clientX - r.left - w - 12;
+        tip.style.left = x + "px";
+        tip.style.top = y + "px";
+      },
+      hide() { tip.style.display = "none"; },
+    };
+  }
+  // Sequential ramp, light to dark, interpolated in log space between vmin and 1.
+  const RAMP = ["#cce3fd", "#84b9f3", "#338ced", "#2370cd", "#1757ac", "#0e3d7e"];
+  function hex(c) { return [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16)); }
+  function rampColor(t) {
+    t = Math.max(0, Math.min(1, t));
+    const s = t * (RAMP.length - 1), i = Math.min(Math.floor(s), RAMP.length - 2), f = s - i;
+    const a = hex(RAMP[i]), b = hex(RAMP[i + 1]);
+    return "rgb(" + a.map((v, k) => Math.round(v + f * (b[k] - v))).join(",") + ")";
+  }
+  function logColor(v, vmin) {
+    return rampColor((Math.log10(v) - Math.log10(vmin)) / (0 - Math.log10(vmin)));
+  }
+  return { el, fmt, pct, num, linear, ticks, tooltip, rampColor, logColor, RAMP };
+})();
+window.SMW = SMW;
+
+const root = document.getElementById("smw-fig6");
+const DATA = JSON.parse(document.getElementById("smw-fig6-data").textContent);
+const { el, fmt, pct, tooltip, logColor } = SMW;
+const tip = tooltip(root);
+const NMAX = 10, MMAX = 45, vmin = DATA.vmin;
+const W = 170, H = 120, m = { l: 22, r: 4, t: 4, b: 20 };
+const cw = (W - m.l - m.r) / (MMAX + 1), ch = (H - m.t - m.b) / NMAX;
+const cx = (mm) => m.l + mm * cw, cy = (n) => m.t + (NMAX - n) * ch;
+
+// Colour scale: one row of swatches with the end values.
+const scale = root.querySelector(".scale");
+scale.appendChild(document.createTextNode("fraction with a mate"));
+const bar = el("svg", { width: 220, height: 28, role: "img", "aria-label": "colour scale" }, scale);
+for (let i = 0; i < 40; i++) {
+  const v = 10 ** (Math.log10(vmin) * (1 - i / 39));
+  el("rect", { x: 10 + i * 5, y: 2, width: 5.5, height: 10, fill: logColor(v, vmin) }, bar);
+}
+el("text", { x: 10, y: 25, "font-size": 10 }, bar).textContent = pct(vmin);
+el("text", { x: 210, y: 25, "font-size": 10, "text-anchor": "end" }, bar).textContent = "100%";
+const z = document.createElement("span");
+z.className = "smw-key";
+const zs = el("svg", { width: 12, height: 12 }, z);
+el("rect", { x: 1, y: 1, width: 10, height: 10, fill: "var(--smw-zero)" }, zs);
+z.appendChild(document.createTextNode("0%"));
+scale.appendChild(z);
+
+const outlines = [];
+function setOutline(n, mm) {
+  outlines.forEach((o) => {
+    if (n === null) { o.style.display = "none"; return; }
+    o.setAttribute("x", cx(mm)); o.setAttribute("y", cy(n)); o.style.display = "";
+  });
+}
+
+const panels = root.querySelector(".smw-panels");
+DATA.matrices.forEach((mat) => {
+  const box = document.createElement("div");
+  const t = document.createElement("div");
+  t.className = "smw-panel-title";
+  t.textContent = mat.name;
+  box.appendChild(t);
+  const svg = el("svg", { width: "100%", viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": mat.name }, box);
+  DATA.cells.forEach(([n, mm, g], i) => {
+    const c = mat.counts[i];
+    const r = el("rect", { x: cx(mm), y: cy(n), width: cw + 0.3, height: ch + 0.3,
+                           fill: c ? logColor(c / g, vmin) : "var(--smw-zero)" }, svg);
+    r.addEventListener("mousemove", (e) => {
+      setOutline(n, mm);
+      tip.show(e, `<b>${mat.name}</b><br>n = ${n}, m = ${mm}: ${fmt(c)} of ${fmt(g)} graphs (${pct(c / g)})`);
+    });
+    r.addEventListener("mouseleave", () => { setOutline(null); tip.hide(); });
+  });
+  const ax = el("g", { class: "smw-axis" }, svg);
+  el("line", { x1: m.l, x2: W - m.r, y1: H - m.b, y2: H - m.b }, ax);
+  el("line", { x1: m.l, x2: m.l, y1: m.t, y2: H - m.b }, ax);
+  [0, 15, 30, 45].forEach((mm) => {
+    el("text", { x: cx(mm) + cw / 2, y: H - m.b + 11, "text-anchor": "middle", "font-size": 9 }, ax).textContent = mm;
+  });
+  [2, 4, 6, 8, 10].forEach((n) => {
+    el("text", { x: m.l - 3, y: cy(n) + ch / 2 + 3, "text-anchor": "end", "font-size": 9 }, ax).textContent = n;
+  });
+  el("text", { x: W - m.r, y: H - 2, "text-anchor": "end", "font-size": 9 }, svg).textContent = "m";
+  el("text", { x: 2, y: m.t + 8, "font-size": 9 }, svg).textContent = "n";
+  const o = el("rect", { width: cw + 0.3, height: ch + 0.3, fill: "none", stroke: "var(--smw-b)", "stroke-width": 1.5, "pointer-events": "none" }, svg);
+  o.style.display = "none";
+  outlines.push(o);
+  panels.appendChild(box);
+});
+})();
+</script>

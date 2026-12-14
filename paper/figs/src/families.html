@@ -1,0 +1,139 @@
+<div class="smw smw-fam" id="__ID__">
+  <div class="smw-controls">
+    <label>Matrix <select class="mat" aria-label="Matrix"></select></label>
+    <label class="kwrap" hidden>k <select class="kval" aria-label="k"></select></label>
+  </div>
+  <div class="graphs" style="display:flex; flex-wrap:wrap; gap:0.8rem; justify-content:center;"></div>
+  <svg class="spec" width="100%" role="img"></svg>
+</div>
+<style>/*CSS*/</style>
+<script type="application/json" id="__ID__-data">__DATA__</script>
+<script>
+(() => {
+/*JS*/
+const root = document.getElementById("__ID__");
+const DATA = JSON.parse(document.getElementById("__ID__-data").textContent);
+const { el, num, linear, ticks, tooltip } = SMW;
+const tip = tooltip(root);
+const COLOR = "var(--smw-a)";      // graph nodes
+const EIG = "var(--smw-b)";        // eigenvalues
+const sel = root.querySelector(".mat"), kwrap = root.querySelector(".kwrap"), ksel = root.querySelector(".kval");
+DATA.families.forEach((f, i) => sel.appendChild(new Option(f.name, i)));
+
+function drawGraphs(f) {
+  const box = root.querySelector(".graphs");
+  box.innerHTML = "";
+  f.graphs.forEach((g) => {
+    const fig = document.createElement("div");
+    fig.style.textAlign = "center";
+    const W = 170, H = 140, pad = 12;
+    const svg = el("svg", { width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: "img",
+                            "aria-label": `graph ${g.g6}` }, fig);
+    const X = (p) => pad + p[0] * (W - 2 * pad), Y = (p) => pad + p[1] * (H - 2 * pad);
+    g.edges.forEach(([a, b]) => el("line", { x1: X(g.pos[a]), y1: Y(g.pos[a]), x2: X(g.pos[b]), y2: Y(g.pos[b]),
+                                             stroke: "var(--smw-ink)", "stroke-opacity": 0.55, "stroke-width": 1.2 }, svg));
+    g.pos.forEach((p) => el("circle", { cx: X(p), cy: Y(p), r: 4.2, fill: COLOR }, svg));
+    const cap = document.createElement("div");
+    cap.className = "smw-g6";
+    cap.textContent = g.g6;
+    fig.appendChild(cap);
+    box.appendChild(fig);
+  });
+}
+
+// Equal eigenvalues are drawn once, with their multiplicity next to the marker.
+function grouped(list) {
+  const m = new Map();
+  list.forEach((z) => {
+    const re = Array.isArray(z) ? z[0] : z, im = Array.isArray(z) ? z[1] : 0;
+    const key = Math.round(re * 1e4) + "," + Math.round(im * 1e4);
+    const e = m.get(key) || { re, im, k: 0 };
+    e.k += 1;
+    m.set(key, e);
+  });
+  return [...m.values()];
+}
+
+function label(z) {
+  if (Math.abs(z.im) < 5e-5) return num(z.re);
+  return num(z.re) + (z.im < 0 ? " − " : " + ") + num(Math.abs(z.im)) + "i";
+}
+
+function point(svg, px, py, z) {
+  const c = el("circle", { cx: px, cy: py, r: 5, fill: EIG, "fill-opacity": 0.9 }, svg);
+  c.addEventListener("mousemove", (e) => tip.show(e, `<b>${label(z)}</b>${z.k > 1 ? " (multiplicity " + z.k + ")" : ""}`));
+  c.addEventListener("mouseleave", () => tip.hide());
+  if (z.k > 1) el("text", { x: px + 7, y: py - 6, "font-size": 10 }, svg).textContent = z.k;
+}
+
+function drawReal(svg, spectrum) {
+  const W = 640, H = 82, left = 20, right = 20, y = 24, axisY = 40;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  let lo = Math.min(...spectrum), hi = Math.max(...spectrum);
+  const padv = (hi - lo) * 0.06 || 0.5;
+  lo -= padv; hi += padv;
+  const x = linear(lo, hi, left, W - right);
+  const ax = el("g", { class: "smw-axis" }, svg);
+  el("line", { x1: left, x2: W - right, y1: axisY, y2: axisY }, ax);
+  ticks(lo, hi, 7).forEach((t) => {
+    el("line", { x1: x(t), x2: x(t), y1: axisY, y2: axisY + 4 }, ax);
+    el("text", { x: x(t), y: axisY + 17, "text-anchor": "middle", "font-size": 11 }, ax).textContent = num(t);
+  });
+  el("text", { x: (left + W - right) / 2, y: axisY + 34, "text-anchor": "middle", "font-size": 11 }, svg).textContent = "eigenvalue";
+  grouped(spectrum).forEach((z) => point(svg, x(z.re), y, z));
+}
+
+function drawComplex(svg, spectrum) {
+  const W = 640, H = 320, m = { l: 50, r: 20, t: 12, b: 34 };
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  const res = spectrum.map((z) => z[0]), ims = spectrum.map((z) => Math.abs(z[1]));
+  const lo = Math.min(...res, 0), hi = Math.max(...res, 0), ym = Math.max(...ims, 0.5);
+  const pw = W - m.l - m.r, ph = H - m.t - m.b;
+  // Same scale on both axes, so the geometry of the spectrum is not distorted.
+  const scale = Math.min(pw / ((hi - lo) * 1.12 || 1), ph / (2 * ym * 1.12));
+  const cx = (lo + hi) / 2;
+  const x = (v) => m.l + pw / 2 + (v - cx) * scale, y = (v) => m.t + ph / 2 - v * scale;
+  const xlo = cx - pw / 2 / scale, xhi = cx + pw / 2 / scale, yhi = ph / 2 / scale;
+  const ax = el("g", { class: "smw-axis" }, svg);
+  el("line", { x1: m.l, x2: W - m.r, y1: H - m.b, y2: H - m.b }, ax);
+  el("line", { x1: m.l, x2: m.l, y1: m.t, y2: H - m.b }, ax);
+  ticks(xlo, xhi, 8).forEach((t) => {
+    el("line", { x1: x(t), x2: x(t), y1: H - m.b, y2: H - m.b + 4 }, ax);
+    el("text", { x: x(t), y: H - m.b + 17, "text-anchor": "middle", "font-size": 11 }, ax).textContent = num(t);
+  });
+  ticks(-yhi, yhi, 6).forEach((t) => {
+    el("line", { x1: m.l - 4, x2: m.l, y1: y(t), y2: y(t) }, ax);
+    el("text", { x: m.l - 7, y: y(t) + 4, "text-anchor": "end", "font-size": 11 }, ax).textContent = num(t);
+  });
+  const grid = el("g", { class: "smw-grid" }, svg);
+  el("line", { x1: m.l, x2: W - m.r, y1: y(0), y2: y(0) }, grid);
+  if (xlo < 0 && xhi > 0) el("line", { x1: x(0), x2: x(0), y1: m.t, y2: H - m.b }, grid);
+  el("text", { x: W - m.r, y: H - m.b - 6, "text-anchor": "end", "font-size": 11 }, svg).textContent = "Re";
+  el("text", { x: m.l + 6, y: m.t + 10, "font-size": 11 }, svg).textContent = "Im";
+  grouped(spectrum).forEach((z) => point(svg, x(z.re), y(z.im), z));
+}
+
+function draw() {
+  const f = DATA.families[+sel.value];
+  drawGraphs(f);
+  const svg = root.querySelector(".spec");
+  svg.innerHTML = "";
+  let spectrum = f.spectrum;
+  if (f.kind === "kblock") {
+    const keep = ksel.value;
+    ksel.innerHTML = "";
+    f.ks.forEach((k) => ksel.appendChild(new Option(k, k)));
+    if (f.ks.map(String).includes(keep)) ksel.value = keep;
+    kwrap.hidden = false;
+    spectrum = f.spectrum[ksel.value];
+  } else {
+    kwrap.hidden = true;
+  }
+  if (f.kind === "real") drawReal(svg, spectrum);
+  else drawComplex(svg, spectrum);
+}
+sel.addEventListener("change", draw);
+ksel.addEventListener("change", draw);
+draw();
+})();
+</script>
